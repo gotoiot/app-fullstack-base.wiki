@@ -13,7 +13,7 @@ Author: Agustin Bassi - 2020
 
 ## What is MQ connection?
 
-MQ Connection is an open source MQTT platform to be used as a part of an IoT system based on MQTT technology. The platform consists in several modules described below.
+MQASD Connection is an open source MQTT platform to be used as a part of an IoT system based on MQTT technology. The platform consists in several modules described below.
 
 * **MQTT Broker**: Raspberry Pi that runs a MQTT Broker to interact with the HTTP client via WebSockets and to MQTT clients via MQTT protocol. Besides, has a HTTP server in order to serve the page of the HTTP Client.
 * **MQTT Client Web**: A Single Page Application (SPA) that communicates with MQTT Broker via Websockets. It can send and receive MQTT topics and perform many actions. The code used for MQTT connection is based on [this project](https://github.com/jpmens/simple-mqtt-websocket-example).
