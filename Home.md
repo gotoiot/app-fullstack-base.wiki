@@ -30,7 +30,7 @@ Se comenzará la cursada con un entorno que dispone de las herramientas necesari
 
 En la siguiente figura se observa un diagrama general de las herramientas utilizadas durante el dictado del curso:
 
-![architecture](images/generals/architecture.png)
+![architecture](images/generals/arch.png)
 
 Las herramientas no se instalarán una a una de manera individual, sino que se ofrecen listas para usar. A tal fin se encuentran encapsuladas en contenedores [Docker](https://es.wikipedia.org/wiki/Docker_(software)). La interoperabilidad entre contenedores se logra mediante el uso de la herramienta [Docker Compose](https://docs.docker.com/compose/).
 
