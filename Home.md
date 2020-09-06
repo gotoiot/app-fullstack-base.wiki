@@ -1,89 +1,156 @@
 ![header](images/generals/header.png)
 
-Author: Agustin Bassi - 2020
+Author: Agustin Bassi - Brian Ducca - Santiago Germino 2020
 
-# Welcome to MQ Connection Wiki
+# Desarrollo de Aplicaciones Web
 
-## Table of Contents
+## Tabla de contenidos
 
 
-* [What is MQ Connection?](#what-is-mq-connection?)
-* [Quickstart](#quickstart)
-* [Continue exploring](#continue-exploring)
+* [Introducción](#introducción)
+* [Instalación de dependencias](#instalación-de-dependencias)
+	* [Docker y Docker Compose](#docker-y-docker-compose)
+* [Correr la aplicación web](#correr-la-aplicación-web)
+	* [Fork del repositorio en GitHub](#fork-del-repositorio-en-github)
+	* [Descargar el fork](#probar-la-aplicacion)
+	* [Levantar servicios](#levantar-servicios)
+	* [Prueba de los servicios](#prueba-de-los-servicios)
+	* [Compilador de Typescript](#compilador-de-typescript)
+* [Organización del proyecto](#organizacioón-del-proyecto)
+* [Base de datos](#base-de-datos)
+* [Licencia](#licencia)
 
-## What is MQ connection?
+## Introducción
 
-MQASD Connection is an open source MQTT platform to be used as a part of an IoT system based on MQTT technology. The platform consists in several modules described below.
+Este repositorio de GitHub sirve como base para todas las clases del curso **Desarrollo de Aplicaciones Web** de la Carrera de Especialización en IoT de la FI-UBA. 
 
-* **MQTT Broker**: Raspberry Pi that runs a MQTT Broker to interact with the HTTP client via WebSockets and to MQTT clients via MQTT protocol. Besides, has a HTTP server in order to serve the page of the HTTP Client.
-* **MQTT Client Web**: A Single Page Application (SPA) that communicates with MQTT Broker via Websockets. It can send and receive MQTT topics and perform many actions. The code used for MQTT connection is based on [this project](https://github.com/jpmens/simple-mqtt-websocket-example).
-* **MQTT Client Arduino**: A device that connects to MQTT Broker in order to establish a connection to send/receive topics. The device connects to WiFi and then, connects to the MQTT Broker. 
+El trabajo de la cursada se realizará sobre una copia de este repositorio en la cuenta personal de GitHub del alumno. En cada clase, el alumno actualizará su propio repositorio con las prácticas realizadas.
 
-In the figure below there is a description of the platform modules and how they interact each others.
+Se comenzará la cursada con un entorno que dispone de las herramientas necesarias y la estructura vacia de una aplicación web. Se irá trabajando clase a clase de forma incremental en diferentes aspectos de dicha aplicación. Al finalizar la cursada, el alumno contará con una aplicación web desarrollada.
+
+En la siguiente figura se observa un diagrama general de las herramientas utilizadas durante el dictado del curso:
 
 ![architecture](images/generals/architecture.png)
 
-## Quickstart
+Las herramientas no se instalarán una a una de manera individual, sino que se ofrecen listas para usar. A tal fin se encuentran encapsuladas en contenedores [Docker](https://es.wikipedia.org/wiki/Docker_(software)). La interoperabilidad entre contenedores se logra mediante el uso de la herramienta [Docker Compose](https://docs.docker.com/compose/).
 
-In this section are described all things needed to quick start to the platform.
+El [navegador o cliente web](https://es.wikipedia.org/wiki/Navegador_web) se comunica con el servicio web ejecutado en un servidor [Node.js](https://es.wikipedia.org/wiki/Node.js) mediante el envío de requests [HTTP](https://es.wikipedia.org/wiki/Protocolo_de_transferencia_de_hipertexto). Una vez establecida la conexión y realizado el intercambio de datos, el navegador presenta la aplicación web (en este ejemplo, un panel de control de domótica para el hogar) como se observa en la siguiente figura:
 
-### Hardware requirements
+![client-running](images/generals/client-running.png)
 
-To get the platform running, the next items are needed.
+A continuación se listan los pasos para obtener el material requerido por la cursada.
 
-* A Raspberry Pi 3+ with appropiate power supply and SD card 16GB+.
-* PC to communicate with Raspberry Pi (Optional, but nice to have).
+## Instalación de dependencias
 
-### Install dependencies
-
-The application runs over Raspberry Pi 3+ (installation steps in  [official documentation](https://www.raspberrypi.org/documentation/installation/installing-images/)). Also, the platform needs the next dependencies.
-
-* Docker (RPi installation steps in [this link](https://devdojo.com/bobbyiliev/how-to-install-docker-and-docker-compose-on-raspberry-pi)).
-* Docker-Compose (RPi installation steps in [this link](https://devdojo.com/bobbyiliev/how-to-install-docker-and-docker-compose-on-raspberry-pi)).
-
-_Although the application is designed to run on a Raspberry Pi 3+, it can runs on any system with Docker & Docker Compose installed. (In this links are the official installation steps for [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/))._
-
-
-### Run the project
-
-Once dependencies are installed in the Raspberry Pi do the next steps.
-
-1. Download the platform code (this repository) with the next command.
+### Docker y Docker Compose
+Se deberán instalar las herramientas **Docker** y **Docker Compose**. Las mismas son gratuitas y estan disponibles para su instalación en varios sistemas operativos. Las instrucciones para instalar en Ubuntu o Debian, en una terminal de root, son las siguientes:
 
 ```
-git clone https://github.com/agustinBassi/mq-connection.git
-cd mq-connection/
+apt install docker docker-compose
+usermod -aG docker {TU_USUARIO}
 ```
 
-2. Start the MQTT Broker and the HTTP server with the next command.
+Luego de ejecutar estos comandos será necesario reiniciar el sistema.
+
+## Correr la aplicación web
+
+### Fork del repositorio en GitHub
+
+Se deberá realizar una [bifurcación o fork](https://es.wikipedia.org/wiki/Bifurcaci%C3%B3n_(desarrollo_de_software)), en la cuenta personal de GitHub de cada alumno, del repositorio del curso. Para esto tomar como base los siguientes pasos:
+
+1. Entrar a GitHub con la cuenta personal del alumno.
+2. Ir al repositorio oficial del curso en [https://github.com/ce-iot/daw-project-template](https://github.com/ce-iot/daw-project-template).
+3. En la esquina superior derecha de la pantalla se muestra un botón llamado "Fork". Presionarlo para iniciar el proceso de copia.
+4. GitHub consultará "En donde realizar el fork", responder con un click en la cuenta personal del alumno.
+5. El repositorio quedará alojado en la cuenta GitHub del alumno con el nombre `daw-project-template`. Es necesario renombrar el repositorio a `daw-project`. Para esto ingresar a Settings de la cuenta en GitHub y... **(completar)**
+
+## Descargar el fork
+
+Para descargar el repositorio desde la cuenta personal del alumno, ejecutar los siguientes comandos en una terminal de linux. Notar que se debe reemplazar la palabra "USUARIO" por el nombre de la cuenta del alumno en GitHub.
+
+```
+git clone https://github.com/USUARIO/daw-project.git
+cd daw-project/
+```
+
+## Levantar servicios
+
+Los servicios de las herramientas utilizadas deben iniciarse mediante un comando ejecutado en una terminal de linux y dentro de la carpeta "daw-project". Continuando desde las instrucciones anteriores, el comando es el siguiente:
 
 ```
 docker-compose up
 ```
 
-3. Run the MQTT Web Client opening [http://raspberri_pi_ip:5001/](http://raspberri_pi_ip:5001/) in the web browser.
+Los servicios que se desplegarán son los siguientes:
 
-### Test the application
+* compilador de Typescript
+* motor Node.js 10
+* base de datos MySQL 5.7
+* administrador de base de datos PHPMyAdmin.
 
-To test broker-client communication open `mqtt-client-web` in the browser (step 3 above). 
+Para detener estos servicios, presionar `CTRL+C` en la terminal desde donde se iniciaron.
 
-1. Set the MQTT host IP in the field `MQTT host`, set an appropiate `Port` and `MQTT Client` and press the button `CONNECT` to connect to broker. 
-2. Set a `Topic to subscribe` and press the button `SUBSCRIBE` to receive messages from broker.
-3. Set a `Topic to publish` and `Payload to publish` and press `PUBLISH` to send a message to broker.
+## Prueba de los servicios
 
-In the next figure there is an example of connection to MQTT host at 192.168.0.202 IP address, at 9001 port setting client as test-client-001. In the log lines can be seen steps done (1,2,3).
+Para probar el correcto funcionamiento de los servicios básicos sobre los que correrá la futura aplicación web, visitar las siguientes direcciones locales desde un navegador web:
 
-![mqtt-client-web-running](images/mqtt-client-web/mqtt-web-client-running.png)
+* [http://localhost:8000/](http://localhost:8000/) visualiza la aplicación servida por Node.js. 
+* [http://localhost:8001/](http://localhost:8001/) se accede al administrador de bases de datos PHPMyAdmin.
 
-Try to subscribe or publish messages from another clients in order to see how interacts web client with the others through the MQTT broker.
+_Para acceder a la base de datos MySQL desde PHPMyAdmin se deberá ingresar el usuario y contraseña de la misma tal como figuran en el archivo `docker-compose.yml`_
 
-## Continue exploring
+## Compilador de Typescript
 
-Here are the next steps of the project. All of this documents are in the right side bar.
+El servicio de compilación de Typescript se utiliza en la fase de desarrollo del proyecto. El objetivo de compilar Typescript es generar código Javascript para ser servido por Node.js.
 
-* Get detailed information about MQTT Broker, the heart of the system.
-* Get detailed information about the MQTT Client Web, the interface between the user and the MQTT broker.
-* Get detailed steps to compile and upload code of MQTT Client Arduino in an embedded board.    
+El codigo Typescript a compilar se toma desde la carpeta `src/front/ts` y el codigo compilado en Javascript se almacena en `src/front/js`. Se deberá compilar toda vez que el código Typescript cambie. De no hacerlo, **Node.js continuará sirviendo una versión anterior**. Para compilar, ejecutar el siguiente comando:
+
+```
+docker-compose up ts-compiler
+```
+
+Presionar `CTRL+C` si se desea detener una compilación en progreso.
+
+## Organización del proyecto
+
+Se decidió utilizar la siguiente estructura de directorios y archivos para alojar los servicios en Docker y el código de la aplicación web. En la siguiente ilustración se observa dicha estructura y la descripción de cada elemento contenido en la misma.
+
+```sh
+├── db                          # directorio de la DB
+│   ├── data                    # estructura y datos de la DB
+│   └── dumps                   # directorio de estructuras de la DB
+│       └── smart_home.sql      # estructura con la base de datos "smart_home"
+├── doc                         # documentacion general del proyecto
+└── src                         # directorio codigo fuente
+│   ├── back                    # directorio para el backend de la aplicacion
+│   │   ├── index.js            # codigo principal del backend
+│   │   ├── mysql-connector.js  # codigo de conexion a la base de datos
+│   │   ├── package.json        # configuracion de proyecto NodeJS
+│   │   └── package-lock.json   # configuracion de proyecto NodeJS
+│   └── front                   # directorio para el frontend de la aplicacion
+│       ├── index.html          # archivo principal del cliente HTML
+│       ├── js                  # codigo javascript (compilado con compilador TS)
+│       ├── static              # archivos que no cambian (imagenes, CSS, fuentes)
+│       └── ts                  # codigo typescript (a compilar)
+├── docker-compose.yml          # archivo donde se aloja la configuracion completa
+├── README.md                   # este archivo
+├── CHANGELOG.md                # archivo para guardar los cambios del proyecto
+├── LICENSE.md                  # licencia
+```
+
+En el archivo `CHANGELOG.md` se deberá completar el historial de cambios del proyecto.
+
+## Base de datos
+
+El servidor de base de datos es MySQL versión 5.7. Se utiliza esta versión ya que permite un ingreso simple a la base de datos mediante usuario y password. Para realizar un cambio de usuario o de password se debe modificar la configuracion en el archivo `docker-compose.yml`.
+
+Toda vez que se levanta el servicio de base de datos, mediante la configuración **(cual?)** se indica que deberán ejecutarse los comandos SQL contenidos en el archivo `db/dumps/smart_home.sql`. Estos comandos crean la estructura de la base de datos de la aplicación web a desarrollar. 
+
+Se utiliza este mecanismo a fin de iniciar la base de datos por única vez, ya que los comandos SQL allí contenidos no afectan el contenido de una base de datos ya iniciada.
+
+## Licencia
+
+Este proyecto es publicado bajo licencia GPLV3+.
   
 
 ![footer](images/generals/footer.png)
