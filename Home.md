@@ -2,7 +2,7 @@
 
 Author: Agustin Bassi - Brian Ducca - Santiago Germino 2020
 
-# Desarrollo de Aplicaciones Web
+# Desarrollo de Aplicaciones Web Wiki
 
 ## Tabla de contenidos
 
@@ -22,13 +22,13 @@ Author: Agustin Bassi - Brian Ducca - Santiago Germino 2020
 
 ## Introducción
 
-Este repositorio de GitHub sirve como base para todas las clases del curso **Desarrollo de Aplicaciones Web** de la Carrera de Especialización en IoT de la FI-UBA. 
+Este repositorio de GitHub sirve como base para todas las clases del curso **Desarrollo de Aplicaciones Web** de la Carrera de Especialización en IoT de la FIUBA. 
 
 El trabajo de la cursada se realizará sobre una copia de este repositorio en la cuenta personal de GitHub del alumno. En cada clase, el alumno actualizará su propio repositorio con las prácticas realizadas.
 
-Se comenzará la cursada con un entorno que dispone de las herramientas necesarias y la estructura vacia de una aplicación web. Se irá trabajando clase a clase de forma incremental en diferentes aspectos de dicha aplicación. Al finalizar la cursada, el alumno contará con una aplicación web desarrollada.
+Se comenzará la cursada con un entorno que dispone de las herramientas necesarias y la estructura vacia de una aplicación web. Se irá trabajando clase a clase, de forma incremental, en diferentes aspectos de dicha aplicación. Al finalizar la cursada, el alumno contará con una aplicación web completamente desarrollada y funcional.
 
-En la siguiente figura se observa un diagrama general de las herramientas utilizadas durante el dictado del curso:
+En la siguiente figura se observa un diagrama general de la arquitecuta de la aplicación y las herramientas utilizadas durante el dictado del curso:
 
 ![architecture](images/generals/arch.png)
 
@@ -43,6 +43,7 @@ A continuación se listan los pasos para obtener el material requerido por la cu
 ## Instalación de dependencias
 
 ### Docker y Docker Compose
+
 Se deberán instalar las herramientas **Docker** y **Docker Compose**. Las mismas son gratuitas y estan disponibles para su instalación en varios sistemas operativos. Las instrucciones para instalar en Ubuntu o Debian, en una terminal de root, son las siguientes:
 
 ```
@@ -109,11 +110,13 @@ El codigo Typescript a compilar se toma desde la carpeta `src/front/ts` y el cod
 docker-compose up ts-compiler
 ```
 
-Presionar `CTRL+C` si se desea detener una compilación en progreso.
+Presionar `CTRL+C` si se desea detener una compilación en progreso. 
+
+_Es importante destacar que el compilador de Typescript inicia automáticamente con el comando **docker-compse up**. En esta seccion se detalla cómo utilizarlo de manera individual, en caso de ser necesario._
 
 ## Organización del proyecto
 
-Se decidió utilizar la siguiente estructura de directorios y archivos para alojar los servicios en Docker y el código de la aplicación web. En la siguiente ilustración se observa dicha estructura y la descripción de cada elemento contenido en la misma.
+Se decidió utilizar la siguiente estructura de directorios y archivos para alojar los servicios en Docker y el código fuente de la aplicación web. En la siguiente ilustración se observa dicha estructura y la descripción de cada elemento contenido en la misma.
 
 ```sh
 ├── db                          # directorio de la DB
@@ -142,9 +145,9 @@ En el archivo `CHANGELOG.md` se deberá completar el historial de cambios del pr
 
 ## Base de datos
 
-El servidor de base de datos es MySQL versión 5.7. Se utiliza esta versión ya que permite un ingreso simple a la base de datos mediante usuario y password. Para realizar un cambio de usuario o de password se debe modificar la configuracion en el archivo `docker-compose.yml`.
+La base de datos es MYSQL 5.7. El proposito de utiizar esta base es que no se requieren certificados para acceder a la base de datos, solo usuario y password. Para realizar un cambio de usuario o password se debe realizar una adecuada configuracion en el archivo `docker-compose.yml`.
 
-Toda vez que se levanta el servicio de base de datos, mediante la configuración **(cual?)** se indica que deberán ejecutarse los comandos SQL contenidos en el archivo `db/dumps/smart_home.sql`. Estos comandos crean la estructura de la base de datos de la aplicación web a desarrollar. 
+Al iniciar el servicio `mysql-server`, desde el archivo `db/dumps/smart_home.sql` se toma la estructura de la base datos, y si esta no existe, la crea automaticamente.
 
 Se utiliza este mecanismo a fin de iniciar la base de datos por única vez, ya que los comandos SQL allí contenidos no afectan el contenido de una base de datos ya iniciada.
 
