@@ -63,7 +63,7 @@ Se deberá realizar una [bifurcación o fork](https://es.wikipedia.org/wiki/Bifu
 2. Ir al repositorio oficial del curso en [https://github.com/ce-iot/daw-project-template](https://github.com/ce-iot/daw-project-template).
 3. En la esquina superior derecha de la pantalla se muestra un botón llamado "Fork". Presionarlo para iniciar el proceso de copia.
 4. GitHub consultará "En donde realizar el fork", responder con un click en la cuenta personal del alumno.
-5. El repositorio quedará alojado en la cuenta GitHub del alumno con el nombre `daw-project-template`. Es necesario renombrar el repositorio a `daw-project`. Para esto ingresar a Settings de la cuenta en GitHub y... **(completar)**
+5. El repositorio quedará alojado en la cuenta GitHub del alumno con el nombre `daw-project-template`. Es necesario renombrar el repositorio a `daw-project`. Para esto ingresar al repositorio en Github, ir a `Settings` (esquina superior derecha) y cambiar el campo `Repository name` adecuadamente.
 
 ## Descargar el fork
 
@@ -102,17 +102,23 @@ _Para acceder a la base de datos MySQL desde PHPMyAdmin se deberá ingresar el u
 
 ## Compilador de Typescript
 
-El servicio de compilación de Typescript se utiliza en la fase de desarrollo del proyecto. El objetivo de compilar Typescript es generar código Javascript para ser servido por Node.js.
+El servicio de compilación de Typescript a Javascript, creado en el archivo `docker-compose.yml` bajo el nombre `ts-compiler`, se utiliza en la fase de desarrollo del proyecto para ir compilando de manera automática el código desarrollado en Typescript a Javascript, para ser interpretado por el navegador web. Cuando el codigo esta listo se puede quitar este servicio del archivo `docker-compose.yml`.
 
-El codigo Typescript a compilar se toma desde la carpeta `src/front/ts` y el codigo compilado en Javascript se almacena en `src/front/js`. Se deberá compilar toda vez que el código Typescript cambie. De no hacerlo, **Node.js continuará sirviendo una versión anterior**. Para compilar, ejecutar el siguiente comando:
+El codigo a compilar se toma de la carpeta `src/front/ts` y el codigo compilado se guarda en `src/front/js` de manera automática a medida que el código Typescript (archivos .ts) sufra modificaciones. 
+
+Si bien el servicio de compilación inicia automáticamente cuando se ejecuta el comando `docker-compose up`, para compilar el código Typescript de manera aislada (es decir, sin ejecutar el resto de los servicios), ejecutar el siguiente comando.
 
 ```
 docker-compose up ts-compiler
 ```
 
-Presionar `CTRL+C` si se desea detener una compilación en progreso. 
+A medida que se realicen modificaciones en el código Typescript, el compilador notará esos cambios y realizará la compilación a Javascript. 
 
-_Es importante destacar que el compilador de Typescript inicia automáticamente con el comando **docker-compse up**. En esta seccion se detalla cómo utilizarlo de manera individual, en caso de ser necesario._
+Para detener el compilador presionar `CTRL+C`, o bien desde otra terminal ejecutar el siguiente comando.
+
+```
+docker-compose down
+```
 
 ## Organización del proyecto
 
