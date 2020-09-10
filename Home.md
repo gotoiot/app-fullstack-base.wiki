@@ -36,10 +36,10 @@ Las herramientas no se instalarán una a una de manera individual, sino que se o
 
 Para obtener más información sobre cada una de las imágenes, en los READMEs de esta wiki que se listan a continuación está la información detallada.
 
-* [Typescript](Typescript.md)
-* [MySQL](MySQL.md)
-* [PHPMyAdmin](PhpMyAdmin.md)
-* [NodeJS](NodeJS.md)
+* [Typescript](https://github.com/ce-iot/daw-project-template/wiki/Typescript.md)
+* [MySQL](https://github.com/ce-iot/daw-project-template/wiki/MySQL.md)
+* [PHPMyAdmin](https://github.com/ce-iot/daw-project-template/wiki/PhpMyAdmin.md)
+* [NodeJS](https://github.com/ce-iot/daw-project-template/wiki/NodeJS.md)
 
 El [navegador o cliente web](https://es.wikipedia.org/wiki/Navegador_web) se comunica con el servicio web ejecutado en un servidor [Node.js](https://es.wikipedia.org/wiki/Node.js) mediante el envío de requests [HTTP](https://es.wikipedia.org/wiki/Protocolo_de_transferencia_de_hipertexto). Una vez establecida la conexión y realizado el intercambio de datos, el navegador presenta la aplicación web (en este ejemplo, un panel de control de domótica para el hogar) como se observa en la siguiente figura:
 
