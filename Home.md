@@ -35,7 +35,7 @@ En la siguiente figura se observa un diagrama general de la arquitecuta de la ap
 Las herramientas no se instalarán una a una de manera individual, sino que se ofrecen listas para usar. A tal fin se encuentran encapsuladas en contenedores [Docker](https://es.wikipedia.org/wiki/Docker_(software)). La interoperabilidad entre contenedores se logra mediante el uso de la herramienta [Docker Compose](https://docs.docker.com/compose/).
 
 Para obtener más información sobre cada una de las imágenes, en los READMEs de esta wiki que se listan a continuación está la información detallada.
-
+[MySQL](https://github.com/ce-iot/daw-project-template/wiki/MySQL)
 * [Typescript](https://github.com/ce-iot/daw-project-template/wiki/Typescript.md)
 * [MySQL](https://github.com/ce-iot/daw-project-template/wiki/MySQL.md)
 * [PHPMyAdmin](https://github.com/ce-iot/daw-project-template/wiki/PhpMyAdmin.md)
