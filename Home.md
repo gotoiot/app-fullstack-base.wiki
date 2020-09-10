@@ -35,11 +35,11 @@ En la siguiente figura se observa un diagrama general de la arquitecuta de la ap
 Las herramientas no se instalarán una a una de manera individual, sino que se ofrecen listas para usar. A tal fin se encuentran encapsuladas en contenedores [Docker](https://es.wikipedia.org/wiki/Docker_(software)). La interoperabilidad entre contenedores se logra mediante el uso de la herramienta [Docker Compose](https://docs.docker.com/compose/).
 
 Para obtener más información sobre cada una de las imágenes, en los READMEs de esta wiki que se listan a continuación está la información detallada.
-[MySQL](https://github.com/ce-iot/daw-project-template/wiki/MySQL)
-* [Typescript](https://github.com/ce-iot/daw-project-template/wiki/Typescript.md)
-* [MySQL](https://github.com/ce-iot/daw-project-template/wiki/MySQL.md)
-* [PHPMyAdmin](https://github.com/ce-iot/daw-project-template/wiki/PhpMyAdmin.md)
-* [NodeJS](https://github.com/ce-iot/daw-project-template/wiki/NodeJS.md)
+
+* [Typescript](https://github.com/ce-iot/daw-project-template/wiki/Typescript)
+* [MySQL](https://github.com/ce-iot/daw-project-template/wiki/MySQL)
+* [PHPMyAdmin](https://github.com/ce-iot/daw-project-template/wiki/PhpMyAdmin)
+* [NodeJS](https://github.com/ce-iot/daw-project-template/wiki/NodeJS)
 
 El [navegador o cliente web](https://es.wikipedia.org/wiki/Navegador_web) se comunica con el servicio web ejecutado en un servidor [Node.js](https://es.wikipedia.org/wiki/Node.js) mediante el envío de requests [HTTP](https://es.wikipedia.org/wiki/Protocolo_de_transferencia_de_hipertexto). Una vez establecida la conexión y realizado el intercambio de datos, el navegador presenta la aplicación web (en este ejemplo, un panel de control de domótica para el hogar) como se observa en la siguiente figura:
 
