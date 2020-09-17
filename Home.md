@@ -51,11 +51,11 @@ A continuación se listan los pasos para obtener el material requerido por la cu
 
 ### Docker y Docker Compose
 
-Se deberán instalar las herramientas **Docker** y **Docker Compose**. Las mismas son gratuitas y estan disponibles para su instalación en varios sistemas operativos. Las instrucciones para instalar en Ubuntu o Debian, en una terminal de root, son las siguientes:
+Se deberán instalar las herramientas **Docker** y **Docker Compose**. Las mismas son gratuitas y estan disponibles para su instalación en varios sistemas operativos. Las instrucciones para instalar en Ubuntu o Debian, en una terminal de root, son las siguientes (recordar reemplazar USUARIO por el nombre de usuario común que utilizará docker):
 
 ```
 apt install docker docker-compose
-usermod -aG docker {TU_USUARIO}
+usermod -aG docker USUARIO
 ```
 
 Luego de ejecutar estos comandos será necesario reiniciar el sistema.
@@ -77,8 +77,8 @@ Se deberá realizar una [bifurcación o fork](https://es.wikipedia.org/wiki/Bifu
 Para descargar el repositorio desde la cuenta personal del alumno, ejecutar los siguientes comandos en una terminal de linux. Notar que se debe reemplazar la palabra "USUARIO" por el nombre de la cuenta del alumno en GitHub.
 
 ```
-git clone https://github.com/USUARIO/daw-project.git
-cd daw-project/
+git clone https://github.com/USUARIO/daw-project-template.git
+cd daw-project-template/
 ```
 
 ## Levantar servicios
