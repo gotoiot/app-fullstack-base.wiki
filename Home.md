@@ -77,8 +77,8 @@ Se deberá realizar una [bifurcación o fork](https://es.wikipedia.org/wiki/Bifu
 Para descargar el repositorio desde la cuenta personal del alumno, ejecutar los siguientes comandos en una terminal de linux. Notar que se debe reemplazar la palabra "USUARIO" por el nombre de la cuenta del alumno en GitHub.
 
 ```
-git clone https://github.com/USUARIO/daw-project-template.git
-cd daw-project-template/
+git clone https://github.com/USUARIO/daw-project.git
+cd daw-project/
 ```
 
 ## Levantar servicios
